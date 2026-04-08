@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Ticket | Nova Support</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Sora", "ui-sans-serif", "system-ui", "sans-serif"]
+            },
+            boxShadow: {
+              glow: "0 0 38px rgba(34, 211, 238, 0.2)"
+            }
+          }
+        }
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <style>
+      body {
+        background:
+          radial-gradient(circle at top left, rgba(59, 130, 246, 0.18), transparent 25%),
+          radial-gradient(circle at bottom right, rgba(168, 85, 247, 0.18), transparent 25%),
+          linear-gradient(135deg, #020617 0%, #0f172a 45%, #111827 100%);
+      }
+
+      .glass-panel {
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .fade-in {
+        animation: fadeIn 0.75s ease-out both;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body class="min-h-screen text-slate-100 font-sans">
+    <div class="pointer-events-none fixed inset-0 overflow-hidden">
+      <div class="absolute left-10 top-10 h-72 w-72 rounded-full bg-cyan-500/10 blur-3xl"></div>
+      <div class="absolute bottom-0 right-0 h-80 w-80 rounded-full bg-violet-500/10 blur-3xl"></div>
+    </div>
+
+    <div class="relative flex min-h-screen">
+      <!-- Sidebar -->
+      <aside class="glass-panel hidden w-80 flex-col border-r border-white/10 p-6 lg:flex">
+        <div class="flex items-center gap-4">
+          <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400 to-indigo-500 shadow-glow">
+            <i class="fa-solid fa-ticket text-xl text-white"></i>
+          </div>
+          <div>
+            <p class="text-sm uppercase tracking-[0.28em] text-cyan-200">Nova Support</p>
+            <h1 class="mt-1 text-xl font-semibold">Create Ticket</h1>
+          </div>
+        </div>
+
+        <nav class="mt-10 space-y-3">
+          <a
+            href="dashboard.html"
+            class="flex items-center gap-3 rounded-2xl border border-white/5 bg-white/5 px-4 py-3 text-sm font-medium text-slate-200 transition duration-300 hover:-translate-y-0.5 hover:border-cyan-400/30 hover:bg-cyan-400/10"
+          >
+            <i class="fa-solid fa-house text-cyan-300"></i>
+            Dashboard
+          </a>
+          <a
+            href="create-ticket.html"
+            class="flex items-center gap-3 rounded-2xl border border-cyan-400/30 bg-cyan-400/10 px-4 py-3 text-sm font-medium text-white transition duration-300 hover:bg-cyan-400/15"
+          >
+            <i class="fa-solid fa-pen-to-square text-cyan-300"></i>
+            Create Ticket
+          </a>
+          <a
+            href="view-tickets.html"
+            class="flex items-center gap-3 rounded-2xl border border-white/5 bg-white/5 px-4 py-3 text-sm font-medium text-slate-200 transition duration-300 hover:-translate-y-0.5 hover:border-indigo-400/30 hover:bg-indigo-400/10"
+          >
+            <i class="fa-solid fa-table-list text-indigo-300"></i>
+            View Tickets
+          </a>
+        </nav>
+
+        <div class="mt-auto rounded-3xl border border-white/10 bg-white/5 p-5">
+          <p class="text-sm uppercase tracking-[0.24em] text-slate-400">Writing Tips</p>
+          <ul class="mt-4 space-y-3 text-sm leading-7 text-slate-300">
+            <li>Use a clear subject line.</li>
+            <li>Describe the issue in detail.</li>
+            <li>Add important steps or error messages.</li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Main content -->
+      <main class="flex-1 p-5 sm:p-8">
+        <header class="fade-in glass-panel flex flex-col gap-5 rounded-[28px] px-6 py-5 shadow-2xl shadow-slate-950/30 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p class="text-sm uppercase tracking-[0.32em] text-cyan-200">Ticket Form</p>
+            <h2 class="mt-2 text-3xl font-semibold">Create a new support request</h2>
+            <p id="userInfo" class="mt-3 text-sm leading-7 text-slate-300"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <a
+              href="dashboard.html"
+              class="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-medium text-slate-100 transition duration-300 hover:-translate-y-0.5 hover:border-cyan-400/40 hover:bg-cyan-400/10 lg:hidden"
+            >
+              <i class="fa-solid fa-house text-cyan-300"></i>
+              Dashboard
+            </a>
+            <a
+              href="view-tickets.html"
+              class="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-medium text-slate-100 transition duration-300 hover:-translate-y-0.5 hover:border-indigo-400/40 hover:bg-indigo-400/10 lg:hidden"
+            >
+              <i class="fa-solid fa-table-columns text-indigo-300"></i>
+              Tickets
+            </a>
+            <button
+              id="logoutButton"
+              class="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-medium text-slate-100 transition duration-300 hover:-translate-y-0.5 hover:border-rose-400/40 hover:bg-rose-500/10"
+            >
+              <i class="fa-solid fa-right-from-bracket text-rose-300"></i>
+              Logout
+            </button>
+          </div>
+        </header>
+
+        <section class="mt-8 grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
+          <div class="fade-in glass-panel rounded-[28px] p-6 shadow-2xl shadow-slate-950/30">
+            <div class="mb-6 flex items-center justify-between gap-4">
+              <div>
+                <p class="text-sm uppercase tracking-[0.28em] text-indigo-200">Form Details</p>
+                <h3 class="mt-2 text-2xl font-semibold">Describe the issue clearly</h3>
+              </div>
+              <div class="hidden h-14 w-14 items-center justify-center rounded-2xl bg-cyan-400/10 md:flex">
+                <i class="fa-solid fa-feather-pointed text-cyan-300"></i>
+              </div>
+            </div>
+
+            <!-- Ticket form -->
+            <form id="ticketForm" class="space-y-6">
+              <div>
+                <label for="subject" class="mb-2 block text-sm font-medium text-slate-200">Ticket Subject</label>
+                <div class="relative">
+                  <i class="fa-regular fa-note-sticky pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                  <input
+                    type="text"
+                    id="subject"
+                    placeholder="Example: Payment failed during checkout"
+                    required
+                    class="w-full rounded-2xl border border-white/10 bg-white/5 py-3 pl-12 pr-4 text-slate-100 outline-none transition duration-300 placeholder:text-slate-500 focus:border-cyan-400/60 focus:bg-white/10 focus:ring-2 focus:ring-cyan-400/30"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="description" class="mb-2 block text-sm font-medium text-slate-200">Description</label>
+                <textarea
+                  id="description"
+                  placeholder="Explain what happened, when it happened, and what you expected."
+                  required
+                  class="min-h-[220px] w-full rounded-3xl border border-white/10 bg-white/5 px-4 py-4 text-slate-100 outline-none transition duration-300 placeholder:text-slate-500 focus:border-indigo-400/60 focus:bg-white/10 focus:ring-2 focus:ring-indigo-400/30"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                data-loading-text="Submitting ticket..."
+                class="inline-flex items-center gap-3 rounded-2xl bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-500 px-6 py-3 font-semibold text-white shadow-lg shadow-cyan-900/30 transition duration-300 hover:-translate-y-0.5 hover:shadow-glow"
+              >
+                <i class="fa-solid fa-paper-plane"></i>
+                Submit Ticket
+              </button>
+            </form>
+
+            <div id="message" class="hidden"></div>
+          </div>
+
+          <div class="fade-in glass-panel rounded-[28px] p-6 shadow-2xl shadow-slate-950/30">
+            <p class="text-sm uppercase tracking-[0.28em] text-fuchsia-200">Helpful Notes</p>
+            <h3 class="mt-2 text-2xl font-semibold">What makes a strong ticket?</h3>
+            <div class="mt-6 space-y-4">
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                <p class="font-semibold">Use a clear title</p>
+                <p class="mt-2 text-sm leading-6 text-slate-300">A short subject helps support teams understand the issue quickly.</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                <p class="font-semibold">Add context</p>
+                <p class="mt-2 text-sm leading-6 text-slate-300">Mention the page, the action you tried, and any error message you saw.</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                <p class="font-semibold">Be specific</p>
+                <p class="mt-2 text-sm leading-6 text-slate-300">The more specific the description, the easier it is to resolve the problem.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div
+      id="loadingOverlay"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm"
+    >
+      <div class="glass-panel flex items-center gap-4 rounded-2xl px-6 py-4 shadow-2xl">
+        <div class="h-10 w-10 animate-spin rounded-full border-4 border-cyan-300/30 border-t-cyan-300"></div>
+        <div>
+          <p class="font-medium text-white">Submitting ticket</p>
+          <p class="text-sm text-slate-300">Your support request is being saved.</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/create-ticket.js"></script>
+  </body>
+</html>

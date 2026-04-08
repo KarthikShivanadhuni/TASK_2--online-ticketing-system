@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register | Nova Support</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Sora", "ui-sans-serif", "system-ui", "sans-serif"]
+            },
+            boxShadow: {
+              glow: "0 0 35px rgba(56, 189, 248, 0.28)"
+            }
+          }
+        }
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <style>
+      body {
+        background:
+          radial-gradient(circle at top left, rgba(14, 165, 233, 0.22), transparent 30%),
+          radial-gradient(circle at bottom right, rgba(168, 85, 247, 0.22), transparent 30%),
+          linear-gradient(135deg, #020617 0%, #0f172a 45%, #1e1b4b 100%);
+      }
+
+      .glass-panel {
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .fade-in {
+        animation: fadeIn 0.8s ease-out both;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body class="min-h-screen overflow-hidden text-slate-100 font-sans">
+    <div class="pointer-events-none absolute inset-0 overflow-hidden">
+      <div class="absolute left-10 top-14 h-72 w-72 rounded-full bg-cyan-500/10 blur-3xl"></div>
+      <div class="absolute bottom-0 right-12 h-80 w-80 rounded-full bg-violet-500/10 blur-3xl"></div>
+    </div>
+
+    <main class="relative flex min-h-screen items-center justify-center px-6 py-10">
+      <section class="grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[0.95fr_1.05fr]">
+        <!-- Glass register card -->
+        <div class="fade-in glass-panel mx-auto w-full max-w-lg rounded-[32px] p-8 shadow-2xl shadow-slate-950/40">
+          <div class="mb-8 flex items-center justify-between">
+            <div>
+              <p class="text-sm uppercase tracking-[0.32em] text-cyan-200">Nova Support</p>
+              <h1 class="mt-3 text-3xl font-semibold">Create account</h1>
+            </div>
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400 to-indigo-500 shadow-glow">
+              <i class="fa-solid fa-user-plus text-lg text-white"></i>
+            </div>
+          </div>
+
+          <p class="mb-6 text-sm leading-7 text-slate-300">
+            Start managing support requests with a cleaner experience and a secure ticket flow.
+          </p>
+
+          <!-- Registration form -->
+          <form id="registerForm" class="space-y-5">
+            <div>
+              <label for="name" class="mb-2 block text-sm font-medium text-slate-200">Full Name</label>
+              <div class="relative">
+                <i class="fa-regular fa-user pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <input
+                  type="text"
+                  id="name"
+                  placeholder="Enter your full name"
+                  required
+                  class="w-full rounded-2xl border border-white/10 bg-white/5 py-3 pl-12 pr-4 text-slate-100 outline-none transition duration-300 placeholder:text-slate-500 focus:border-cyan-400/60 focus:bg-white/10 focus:ring-2 focus:ring-cyan-400/30"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="email" class="mb-2 block text-sm font-medium text-slate-200">Email Address</label>
+              <div class="relative">
+                <i class="fa-regular fa-envelope pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <input
+                  type="email"
+                  id="email"
+                  placeholder="Enter your email"
+                  required
+                  class="w-full rounded-2xl border border-white/10 bg-white/5 py-3 pl-12 pr-4 text-slate-100 outline-none transition duration-300 placeholder:text-slate-500 focus:border-indigo-400/60 focus:bg-white/10 focus:ring-2 focus:ring-indigo-400/30"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="password" class="mb-2 block text-sm font-medium text-slate-200">Password</label>
+              <div class="relative">
+                <i class="fa-solid fa-lock pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <input
+                  type="password"
+                  id="password"
+                  placeholder="Create a password"
+                  required
+                  class="w-full rounded-2xl border border-white/10 bg-white/5 py-3 pl-12 pr-4 text-slate-100 outline-none transition duration-300 placeholder:text-slate-500 focus:border-fuchsia-400/60 focus:bg-white/10 focus:ring-2 focus:ring-fuchsia-400/30"
+                />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              data-loading-text="Creating account..."
+              class="inline-flex w-full items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-cyan-400 via-indigo-500 to-fuchsia-500 px-5 py-3 font-semibold text-white shadow-lg shadow-indigo-900/50 transition duration-300 hover:-translate-y-0.5 hover:shadow-glow"
+            >
+              <i class="fa-solid fa-sparkles"></i>
+              Register
+            </button>
+          </form>
+
+          <div id="message" class="hidden"></div>
+
+          <p class="mt-8 text-center text-sm text-slate-300">
+            Already have an account?
+            <a href="login.html" class="font-medium text-cyan-300 transition hover:text-cyan-200">Login now</a>
+          </p>
+        </div>
+
+        <div class="fade-in hidden lg:block">
+          <div class="max-w-xl">
+            <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-cyan-200">
+              <i class="fa-solid fa-layer-group"></i>
+              Smart Support Workspace
+            </span>
+            <h2 class="mt-6 text-5xl font-semibold leading-tight">
+              Build trust with a support portal that feels premium from the first click.
+            </h2>
+            <p class="mt-6 text-lg leading-8 text-slate-300">
+              Register in seconds, submit detailed tickets, and keep every issue visible with crisp status tracking.
+            </p>
+            <div class="mt-10 grid gap-4">
+              <div class="glass-panel rounded-3xl p-5 shadow-xl">
+                <div class="flex items-center gap-4">
+                  <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10">
+                    <i class="fa-solid fa-shield-heart text-cyan-300"></i>
+                  </div>
+                  <div>
+                    <p class="font-semibold">Secure sign-in flow</p>
+                    <p class="text-sm text-slate-400">Simple onboarding connected directly to your Express backend.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="glass-panel rounded-3xl p-5 shadow-xl">
+                <div class="flex items-center gap-4">
+                  <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10">
+                    <i class="fa-solid fa-chart-line text-fuchsia-300"></i>
+                  </div>
+                  <div>
+                    <p class="font-semibold">Beautiful ticket lifecycle</p>
+                    <p class="text-sm text-slate-400">Status-driven views that look clean on both desktop and mobile.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div
+      id="loadingOverlay"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm"
+    >
+      <div class="glass-panel flex items-center gap-4 rounded-2xl px-6 py-4 shadow-2xl">
+        <div class="h-10 w-10 animate-spin rounded-full border-4 border-indigo-300/30 border-t-indigo-300"></div>
+        <div>
+          <p class="font-medium text-white">Almost there</p>
+          <p class="text-sm text-slate-300">Your account is being prepared.</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/register.js"></script>
+  </body>
+</html>

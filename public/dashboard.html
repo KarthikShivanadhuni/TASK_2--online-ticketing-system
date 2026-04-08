@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | Nova Support</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Sora", "ui-sans-serif", "system-ui", "sans-serif"]
+            },
+            boxShadow: {
+              glow: "0 0 40px rgba(59, 130, 246, 0.22)"
+            }
+          }
+        }
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <style>
+      body {
+        background:
+          radial-gradient(circle at top left, rgba(99, 102, 241, 0.2), transparent 28%),
+          radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.16), transparent 25%),
+          linear-gradient(135deg, #020617 0%, #0f172a 45%, #111827 100%);
+      }
+
+      .glass-panel {
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .fade-in {
+        animation: fadeIn 0.75s ease-out both;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body class="min-h-screen text-slate-100 font-sans">
+    <div class="pointer-events-none fixed inset-0 overflow-hidden">
+      <div class="absolute left-0 top-0 h-72 w-72 rounded-full bg-indigo-500/10 blur-3xl"></div>
+      <div class="absolute bottom-0 right-0 h-80 w-80 rounded-full bg-cyan-500/10 blur-3xl"></div>
+    </div>
+
+    <div class="relative flex min-h-screen">
+      <!-- Sidebar -->
+      <aside class="glass-panel hidden w-80 flex-col border-r border-white/10 p-6 lg:flex">
+        <div class="flex items-center gap-4">
+          <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-cyan-400 shadow-glow">
+            <i class="fa-solid fa-headset text-xl text-white"></i>
+          </div>
+          <div>
+            <p class="text-sm uppercase tracking-[0.28em] text-indigo-200">Nova Support</p>
+            <h1 class="mt-1 text-xl font-semibold">Ticketing System</h1>
+          </div>
+        </div>
+
+        <p class="mt-8 text-sm leading-7 text-slate-300">
+          A modern workspace for support teams and customers to keep every issue visible and moving.
+        </p>
+
+        <nav class="mt-10 space-y-3">
+          <a
+            href="dashboard.html"
+            class="flex items-center gap-3 rounded-2xl border border-indigo-400/30 bg-indigo-500/10 px-4 py-3 text-sm font-medium text-white transition duration-300 hover:bg-indigo-500/20"
+          >
+            <i class="fa-solid fa-table-columns text-cyan-300"></i>
+            Dashboard
+          </a>
+          <a
+            href="create-ticket.html"
+            class="flex items-center gap-3 rounded-2xl border border-white/5 bg-white/5 px-4 py-3 text-sm font-medium text-slate-200 transition duration-300 hover:-translate-y-0.5 hover:border-cyan-400/30 hover:bg-cyan-400/10"
+          >
+            <i class="fa-solid fa-circle-plus text-cyan-300"></i>
+            Create Ticket
+          </a>
+          <a
+            href="view-tickets.html"
+            class="flex items-center gap-3 rounded-2xl border border-white/5 bg-white/5 px-4 py-3 text-sm font-medium text-slate-200 transition duration-300 hover:-translate-y-0.5 hover:border-cyan-400/30 hover:bg-cyan-400/10"
+          >
+            <i class="fa-solid fa-table-list text-cyan-300"></i>
+            View Tickets
+          </a>
+        </nav>
+
+        <div class="mt-auto rounded-3xl border border-white/10 bg-white/5 p-5">
+          <p class="text-sm text-slate-400">Support flow</p>
+          <div class="mt-4 space-y-4">
+            <div>
+              <div class="mb-2 flex items-center justify-between text-sm">
+                <span>Open tickets</span>
+                <span>Real-time view</span>
+              </div>
+              <div class="h-2 rounded-full bg-white/10">
+                <div class="h-2 w-2/3 rounded-full bg-gradient-to-r from-yellow-400 to-cyan-400"></div>
+              </div>
+            </div>
+            <p class="text-sm leading-6 text-slate-400">
+              Create new requests, review status, and keep every customer issue easy to track.
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main content -->
+      <main class="flex-1 p-5 sm:p-8">
+        <header class="fade-in glass-panel flex flex-col gap-5 rounded-[28px] px-6 py-5 shadow-2xl shadow-slate-950/30 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p class="text-sm uppercase tracking-[0.32em] text-cyan-200">Overview</p>
+            <h2 class="mt-2 text-3xl font-semibold">Support Dashboard</h2>
+            <p id="welcomeText" class="mt-3 text-sm leading-7 text-slate-300"></p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="hidden rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-right sm:block">
+              <p class="text-xs uppercase tracking-[0.28em] text-slate-400">Workspace</p>
+              <p class="mt-1 font-medium text-white">Online Ticketing System</p>
+            </div>
+            <button
+              id="logoutButton"
+              class="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-medium text-slate-100 transition duration-300 hover:-translate-y-0.5 hover:border-rose-400/40 hover:bg-rose-500/10"
+            >
+              <i class="fa-solid fa-right-from-bracket text-rose-300"></i>
+              Logout
+            </button>
+          </div>
+        </header>
+
+        <section class="mt-8 grid gap-6 xl:grid-cols-[1.3fr_0.7fr]">
+          <div class="fade-in glass-panel rounded-[28px] p-6 shadow-2xl shadow-slate-950/30">
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <p class="text-sm uppercase tracking-[0.28em] text-indigo-200">Quick Actions</p>
+                <h3 class="mt-2 text-2xl font-semibold">Move work forward</h3>
+              </div>
+              <div class="hidden h-14 w-14 items-center justify-center rounded-2xl bg-white/5 md:flex">
+                <i class="fa-solid fa-bolt text-xl text-cyan-300"></i>
+              </div>
+            </div>
+
+            <p class="mt-4 max-w-2xl text-sm leading-7 text-slate-300">
+              Create a ticket, review active requests, and keep your support process centered in one focused interface.
+            </p>
+
+            <div class="mt-8 grid gap-4 md:grid-cols-2">
+              <a
+                href="create-ticket.html"
+                class="group rounded-[28px] border border-cyan-400/20 bg-gradient-to-br from-cyan-400/10 to-transparent p-5 transition duration-300 hover:-translate-y-1 hover:border-cyan-400/40 hover:shadow-glow"
+              >
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-400/15 text-cyan-300">
+                  <i class="fa-solid fa-pen-to-square"></i>
+                </div>
+                <h4 class="mt-5 text-xl font-semibold">Create Ticket</h4>
+                <p class="mt-2 text-sm leading-7 text-slate-300">
+                  Submit a new support request with a subject and a clear issue description.
+                </p>
+                <span class="mt-5 inline-flex items-center gap-2 text-sm font-medium text-cyan-300">
+                  Open form
+                  <i class="fa-solid fa-arrow-right transition duration-300 group-hover:translate-x-1"></i>
+                </span>
+              </a>
+
+              <a
+                href="view-tickets.html"
+                class="group rounded-[28px] border border-indigo-400/20 bg-gradient-to-br from-indigo-400/10 to-transparent p-5 transition duration-300 hover:-translate-y-1 hover:border-indigo-400/40 hover:shadow-glow"
+              >
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-400/15 text-indigo-300">
+                  <i class="fa-solid fa-chart-gantt"></i>
+                </div>
+                <h4 class="mt-5 text-xl font-semibold">View Tickets</h4>
+                <p class="mt-2 text-sm leading-7 text-slate-300">
+                  Review all of your support tickets in a clean, status-focused table view.
+                </p>
+                <span class="mt-5 inline-flex items-center gap-2 text-sm font-medium text-indigo-300">
+                  Open tickets
+                  <i class="fa-solid fa-arrow-right transition duration-300 group-hover:translate-x-1"></i>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div class="fade-in glass-panel rounded-[28px] p-6 shadow-2xl shadow-slate-950/30">
+            <p class="text-sm uppercase tracking-[0.28em] text-fuchsia-200">Status Guide</p>
+            <h3 class="mt-2 text-2xl font-semibold">Ticket stages</h3>
+            <div class="mt-6 space-y-4">
+              <div class="rounded-2xl border border-yellow-400/20 bg-yellow-400/10 p-4">
+                <p class="text-sm font-semibold text-yellow-200">Open</p>
+                <p class="mt-2 text-sm leading-6 text-slate-300">A new ticket has been created and is waiting for action.</p>
+              </div>
+              <div class="rounded-2xl border border-blue-400/20 bg-blue-400/10 p-4">
+                <p class="text-sm font-semibold text-blue-200">In Progress</p>
+                <p class="mt-2 text-sm leading-6 text-slate-300">The support team is actively working on the issue.</p>
+              </div>
+              <div class="rounded-2xl border border-emerald-400/20 bg-emerald-400/10 p-4">
+                <p class="text-sm font-semibold text-emerald-200">Closed</p>
+                <p class="mt-2 text-sm leading-6 text-slate-300">The issue has been resolved and the ticket is complete.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>
